@@ -1,0 +1,30 @@
+# R specific
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user
+*.Rproj
+
+# renv
+renv/library/
+renv/staging/
+.renv/
+
+# Quarto / R Markdown
+*_files/
+*_cache/
+
+# Output files
+results/*.csv
+results/*.rds
+results/*.pdf
+results/*.png
+results/*.jpg
+results/*.jpeg
+!results/.gitkeep
+
+# Report outputs
+reports/*.html
+reports/*.pdf
+reports/*.tex
+!reports/.gitkeep

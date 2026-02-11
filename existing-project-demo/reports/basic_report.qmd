@@ -1,0 +1,41 @@
+---
+title: "Basic Analysis Report"
+author: "Research Team"
+date: "`r Sys.Date()`"
+format: html
+---
+
+## Summary
+
+This report contains basic statistical analysis of the sample data.
+
+## Results
+
+```{r}
+library(tidyverse)
+library(here)
+df <- read_csv(here("data", "sample_data.csv"))
+```
+
+### Summary Statistics
+
+```{r}
+summary_stats <- df %>%
+  group_by(group) %>%
+  summarise(
+    n = n(),
+    mean_value1 = mean(value1),
+    sd_value1 = sd(value1)
+  )
+summary_stats
+```
+
+### Box Plot
+
+```{r}
+library(ggplot2)
+ggplot(df, aes(x = group, y = value1, fill = group)) +
+  geom_boxplot() +
+  theme_minimal() +
+  labs(title = "Value1 by Group")
+```
